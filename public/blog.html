@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Asim Mansuri</title>
+    <link rel="icon" type="image/png" href="Images/A.png">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="css/output.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        .glass-effect {
+            background: rgba(17, 25, 40, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+
+        .mobile-nav-link.active {
+            color: #3B82F6;
+        }
+
+        .mobile-nav-link i {
+            transition: transform 0.2s ease;
+        }
+
+        .mobile-nav-link:active i {
+            transform: scale(0.9);
+        }
+
+        @media (max-width: 768px) {
+            .mobile-navigation {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                z-index: 50;
+                padding-bottom: env(safe-area-inset-bottom);
+                background: rgba(17, 25, 40, 0.95);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border-top: 1px solid rgba(59, 130, 246, 0.2);
+            }
+        }
+
+        /* Navbar Animation Effects */
+        .nav-link {
+            position: relative;
+            color: #9CA3AF;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-link::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: #3B82F6;
+            transition: all 0.3s ease;
+            transform: translateX(-50%);
+        }
+
+        .nav-link:hover::before,
+        .nav-link.active::before {
+            width: 100%;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: white;
+        }
+
+        /* Blog Card Hover Effects */
+        .blog-card {
+            transition: transform 0.3s ease;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+        }
+    </style>
+</head>
+
+<body class="bg-black text-white">
+    <!-- Desktop Navigation -->
+    <nav
+        class="fixed top-0 left-0 right-0 bg-gradient-to-r from-gray-900/95 via-gray-800/95 to-gray-900/95 shadow-lg z-50 border-b border-blue-500/20 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center space-x-4">
+                    
+                    <span
+                        class="text-lg md:text-xl font-bold text-white">Mansuri
+                        Asim</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="index.html" class="nav-link"><i class="fas fa-home mr-1"></i>Home</a>
+                        <a href="about.html" class="nav-link"><i class="fas fa-user mr-1"></i>About</a>
+                        <a href="projects.html" class="nav-link"><i class="fas fa-code mr-1"></i>Projects</a>
+                        <a href="contact.html" class="nav-link"><i class="fas fa-envelope mr-1"></i>Contact</a>
+                        <a href="blog.html" class="nav-link active"><i class="fas fa-blog mr-1"></i>Blog</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Bottom Navigation -->
+    <nav class="mobile-navigation glass-effect border-t border-gray-700 md:hidden">
+        <div class="grid grid-cols-5 gap-1 px-4 py-3">
+            <a href="index.html" class="mobile-nav-link flex flex-col items-center justify-center">
+                <i class="fas fa-home text-xl mb-1"></i>
+                <span class="text-xs font-medium">Home</span>
+            </a>
+            <a href="about.html" class="mobile-nav-link flex flex-col items-center justify-center">
+                <i class="fas fa-user text-xl mb-1"></i>
+                <span class="text-xs font-medium">About</span>
+            </a>
+            <a href="projects.html" class="mobile-nav-link flex flex-col items-center justify-center">
+                <i class="fas fa-code text-xl mb-1"></i>
+                <span class="text-xs font-medium">Projects</span>
+            </a>
+            <a href="contact.html" class="mobile-nav-link flex flex-col items-center justify-center">
+                <i class="fas fa-envelope text-xl mb-1"></i>
+                <span class="text-xs font-medium">Contact</span>
+            </a>
+            <a href="blog.html" class="mobile-nav-link active flex flex-col items-center justify-center">
+                <i class="fas fa-blog text-xl mb-1"></i>
+                <span class="text-xs font-medium">Blog</span>
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-20 min-h-screen bg-gradient-to-b from-gray-900 to-black">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+            <div class="text-center mb-10 md:mb-14">
+                <h1 class="text-4xl md:text-6xl font-bold mb-4 gradient-text">Blog</h1>
+                <p class="text-xl text-gray-400">Thoughts and Insights</p>
+            </div>
+
+
+            <!-- Blog Posts Grid -->
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Blog Post 1 -->
+                <article class="blog-card bg-gray-800/50 rounded-lg backdrop-blur-sm p-6">
+                    <div class="flex items-center mb-4">
+                        <span class="bg-blue-600/20 text-blue-400 text-sm px-3 py-1 rounded-full">Web Development</span>
+                        <span class="text-gray-400 text-sm ml-4">5 min read</span>
+                    </div>
+                    <h2 class="text-xl font-bold mb-3">Getting Started with React Hooks</h2>
+                    <p class="text-gray-400 mb-4">Learn how to use React Hooks to manage state and side effects in your
+                        functional components.</p>
+                    <div class="flex items-center justify-between mt-auto">
+                        <span class="text-gray-400 text-sm">March 15, 2024</span>
+                        <a href="#" class="text-blue-400 hover:text-blue-300">Read More →</a>
+                    </div>
+                </article>
+
+                <!-- Blog Post 2 -->
+                <article class="blog-card bg-gray-800/50 rounded-lg backdrop-blur-sm p-6">
+                    <div class="flex items-center mb-4">
+                        <span class="bg-blue-600/20 text-blue-400 text-sm px-3 py-1 rounded-full">UI/UX Design</span>
+                        <span class="text-gray-400 text-sm ml-4">8 min read</span>
+                    </div>
+                    <h2 class="text-xl font-bold mb-3">Designing for Dark Mode</h2>
+                    <p class="text-gray-400 mb-4">Best practices and considerations when implementing dark mode in your
+                        applications.
+                        <br>
+                        <br>
+                    </p>
+                    <div class="flex items-center justify-between mt-auto">
+                        <span class="text-gray-400 text-sm">March 10, 2024</span>
+                        <a href="#" class="text-blue-400 hover:text-blue-300">Read More →</a>
+                    </div>
+                </article>
+
+                <!-- Blog Post 3 -->
+                <article class="blog-card bg-gray-800/50 rounded-lg backdrop-blur-sm p-6">
+                    <div class="flex items-center mb-4">
+                        <span class="bg-blue-600/20 text-blue-400 text-sm px-3 py-1 rounded-full">Productivity</span>
+                        <span class="text-gray-400 text-sm ml-4">6 min read</span>
+                    </div>
+                    <h2 class="text-xl font-bold mb-3">How I Use Notion to Plan My Coding Projects</h2>
+                    <p class="text-gray-400 mb-4">Sharing how I organize tasks, track bugs, and keep learning goals in one place using Notion.
+
+                    </p>
+                    <div class="flex items-center justify-between mt-auto">
+                        <span class="text-gray-400 text-sm">March 5, 2024</span>
+                        <a href="#" class="text-blue-400 hover:text-blue-300">Read More →</a>
+                    </div>
+                </article>
+            </div>
+
+            
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-gray-900 py-4">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-center items-center">
+                <p class="text-gray-400 text-center">&copy; 2024 Mansuri Asim. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Update mobile navigation active state
+        const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+        const currentPage = window.location.pathname.split('/').pop() || 'index.html';
+
+        mobileNavLinks.forEach(link => {
+            if (link.getAttribute('href') === currentPage) {
+                link.classList.add('active');
+            } else {
+                link.classList.remove('active');
+            }
+        });
+    </script>
+</body>
+
+</html>
